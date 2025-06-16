@@ -1,0 +1,133 @@
+#tooltipText {
+  top: calc(100% + 10px);
+  /* Positionner le cadre de texte sous l'icône */
+  left: 50%;
+  /* Centrer horizontalement par rapport à l'icône */
+  transform: translateX(-50%);
+  /* Centrer horizontalement par rapport à l'icône */
+}
+
+.tooltip-show {
+  display: block;
+  /* Afficher le cadre de texte */
+}
+
+.input-no-focus:focus {
+  outline: none;
+}
+
+.scrollable-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(100vh - 65px);
+  /* Remplacez px par la hauteur réelle */
+}
+
+.scrollbar {
+  overflow-y: auto;
+  /* Défilement vertical */
+  overflow-x: hidden;
+  /* Masquer le défilement horizontal */
+}
+
+/* Ajustez la classe modal-content en fonction de votre implémentation */
+.modal-content {
+  max-height: 100%;
+  /* Hauteur maximale */
+}
+
+
+.hovered-row {
+  background-color: #dbdee8;
+  /* Couleur de fond lorsqu'elle est survolée */
+}
+
+.normal-row {
+  background-color: white;
+  /* Couleur de fond normale */
+}
+
+.custom-input-class {
+  font-size: 16px;
+  /* Taille de police */
+  padding: 8px;
+  /* Rembourrage intérieur */
+  width: 100%;
+  /* Largeur de la zone de texte */
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sidebar-item {
+  height: 40px;
+  /* Choisissez la hauteur souhaitée pour chaque élément */
+}
+
+.swal-button-size {
+  font-size: 14px !important;
+  /* Modifiez la taille du texte des boutons selon vos besoins */
+  padding: 10px 20px !important;
+  /* Modifiez le rembourrage des boutons selon vos besoins */
+  font-weight: 400;
+}
+
+
+
+#journal-scroll::-webkit-scrollbar {
+  width: 4px;
+  cursor: pointer;
+  /*background-color: rgba(229, 231, 235, var(--bg-opacity));*/
+
+}
+
+#journal-scroll::-webkit-scrollbar-track {
+  background-color: rgba(229, 231, 235, var(--bg-opacity));
+  cursor: pointer;
+  /*background: red;*/
+}
+
+#journal-scroll::-webkit-scrollbar-thumb {
+  cursor: pointer;
+  background-color: #a0aec0;
+  /*outline: 1px solid slategrey;*/
+}
+
+/* Styles personnalisés pour la modal */
+.swal2-popup {
+  font-family: Arial, sans-serif;
+  /* Définissez la police de votre choix */
+}
+
+/* Styles pour le titre de la modal */
+.swal2-title {
+  color: #333;
+  /* Couleur du titre */
+  font-size: 16px;
+  /* Taille de la police du titre */
+}
+
+/* Styles pour le texte de la modal */
+.swal2-content {
+  color: #666;
+  /* Couleur du texte */
+  font-size: 10px;
+  /* Taille de la police du texte */
+}
+
+/* Styles pour les boutons de la modal */
+.swal2-confirm,
+.swal2-cancel {
+  background-color: #93a84c;
+  /* Couleur de fond des boutons */
+  color: #fff;
+  /* Couleur du texte des boutons */
+  font-size: 12px;
+  /* Taille de la police des boutons */
+}
+
+.swal2-select {
+  font-size: 20px;
+  /* Taille de la police de la liste déroulante */
+}

@@ -1,0 +1,21 @@
+.centerItems {
+  display: flex;
+  justify-content: center; /* Horizontally center the content */
+  align-items: center; /* Vertically center the content */
+  height: 100vh; /* Set the height to 100% of the viewport height */
+}
+
+.dcenter {
+  border-radius: 50%;
+}
+
+.fa.fa-circle {
+  color: #93a84c;
+}
+.banner-section-padding {
+  margin: 5rem 0rem 5rem 7rem;
+  border-radius: 75px 0 0 75px;
+  padding-right: 7rem;
+}
+
+

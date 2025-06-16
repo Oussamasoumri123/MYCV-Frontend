@@ -1,0 +1,335 @@
+{
+  "main": {
+    "sign": {
+      "slides": {
+        "s1": "Optimisez votre profil professionnel en un clin d'œil grâce au générateur de CV de Teamwill, simplifiant ainsi la présentation de vos compétences et réalisations au sein de l'entreprise.",
+        "s2": "Téléchargez votre CV personnalisé en toute simplicité, permettant une mise à jour rapide et une gestion efficace de votre parcours professionnel au sein de l'entreprise grâce à notre plateforme conviviale.",
+        "s3": "Notre plateforme centralise les données de ses membres, offrant aux départements RH une vue d'ensemble pour faciliter la gestion interne des talents et favoriser une collaboration plus transparente au sein de l'entreprise."
+      },
+      "labels": {
+        "name": "Prénom",
+        "familyName": "Nom",
+        "email": "Adresse Mail Professionnelle",
+        "country": {
+          "empty": {
+            "label": "Pays",
+            "value": ""
+          },
+          "tunisia": {
+            "label": "Tunisie +216",
+            "value": "TN"
+          },
+          "france": {
+            "label": "France +33",
+            "value": "FR"
+          }
+        },
+        "phoneN": "N° de téléphone",
+        "password": "Mot de Passe",
+        "confirm": "Confirmer votre mot de passe",
+        "mainTitle": "S'inscrire"
+      },
+      "placeholders": {
+        "name": "Prénom",
+        "familyName": "Nom",
+        "phoneN": "N° de téléphone",
+        "password": "Mot de Passe",
+        "confirm": "Confirmer votre mot de passe",
+        "email": "prénom.nom@teamwillgroup.com"
+      },
+      "notifications": {
+        "emailExist": "Email existe déjà!",
+        "successMessage": "Ceci est un message de succès!",
+        "emailNotFound": "Email introuvable",
+        "incorrectPassword": "Mot de passe invalide",
+        "errorServeur": "Erreur  serveur"
+      },
+      "links": {
+        "forgotPassword": "Mot de passe oublié ?",
+        "createNewAccount": "Créer un nouveau compte"
+      },
+      "button": {
+        "signup": "S'inscrire",
+        "login": "Se connecter"
+      }
+    }
+  },
+  "forgotPassword": {
+    "title": "Mot de passe oublié",
+    "description": "Pas de soucis, nous vous enverrons les instructions de réinitialisation.",
+    "label": "Email",
+    "placeholder": "Entrer votre email",
+    "btnSubmit": "Réinitialiser le mot de passe",
+    "backTo": "Retour vers",
+    "login": "se connecter",
+    "successTab": {
+      "title": "Vérifiez votre email",
+      "description": "boîte de réception pour les instructions de réinitialisation de votre mot de passe.",
+      "check": "Consultez votre"
+    },
+    "errors": {
+      "invalidEmail": "Invalide email",
+      "noAccountAssociated": "Il n'y a pas de compte associé à cette adresse email",
+      "emailRequired": "Email requis"
+    }
+  },
+  "handleChangePassword": {
+    "title": "Changer le mot de passe",
+    "InOrderTo": "Afin de",
+    "protectAccount": "protéger votre compte",
+    "makeSure": "assurez-vous que votre mot de passe",
+    "passwordLength": "est plus long que ou égal à 8 caractères.",
+    "passwordPattern": "contient au moins une lettre minuscule, une lettre majuscule, un caractère spécial et un chiffre.",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmez le mot de passe",
+    "backTo": "Retour à",
+    "signIn": "se connecter",
+    "passwordReset": "Réinitialisation du mot de passe",
+    "successReset": "Votre mot de passe a été réinitialisé avec succès.",
+    "clickBelow": "Cliquez ci-dessous pour vous connecter",
+    "submitBtn": "Changer le mot de passe"
+  },
+  "navbar": {
+    "brand": {
+      "url": "/",
+      "imageSrc": "https://res.cloudinary.com/dwmnu5403/image/upload/v1688379784/Teamwill/assets/logo-teamwill-couleur_ltppsw.svg",
+      "imageAlt": "MDB Logo"
+    },
+    "buttons": {
+      "profil": "Profil",
+      "logout": "Se Déconnecter",
+      "signup": "S'inscrire",
+      "signin": "Se Connecter"
+    }
+  },
+  "home": {
+    "image": {
+      "src": "https://res.cloudinary.com/dcyj0xez9/image/upload/v1711487223/home/yldhjjwpovqnxofmdun6.png",
+      "alt": "AliaSellami",
+      "width": "100%"
+    },
+    "titles": {
+      "mainTitle": "Delivery Center",
+      "utilityTitle": "Portail de Collaboration"
+    },
+    "paragraph": {
+      "mainParagraph": "N'oubliez pas que votre histoire professionnelle est unique, et nous sommes là pour vous accompagner à chaque étape. Exprimez-vous, démarquez-vous, car c'est dans la diversité que Teamwill trouve sa force. Bienvenue à bord de Teamwill CV , où chaque CV raconte une histoire exceptionnelle !",
+      "UtilityParagraph": "Plongez dans notre Portail de Collaboration, une sélection stratégique de liens essentiels conçus pour amplifier la collaboration au sein de l'équipe. Ces ressources soigneusement choisies sont vos alliées pour optimiser la productivité et simplifier le processus de travail. Explorez les outils qui façonnent le succès de notre équipe, un lien à la fois."
+    },
+    "signature": {
+      "author": "Alia Sellami",
+      "secondAuthor": "Equipe Teamwill",
+      "fontWeight": 300
+    }
+  },
+  "footer": {
+    
+    "copyright": " © Copyright Teamwill",
+    "socialMedia": {
+      "email": {
+        "url": "mailto:",
+        "iconClass": "bi bi-at"
+      },
+      "youtube": {
+        "url": "https://www.youtube.com/@teamwill1518",
+        "iconClass": "bi bi-youtube"
+      },
+      "linkedin": {
+        "url": "https://www.linkedin.com/company/teamwill/",
+        "iconClass": "bi bi-linkedin"
+      }
+    }
+  },
+  "profile": {
+    "selectLanguage": {
+      "title": "Choisissez la langue de votre CV"
+    },      
+    "profileImage": {
+      "src": "https://img.icons8.com/ios/250/user-male-circle--v1.png",
+      "alt": "Profile-utilisateur",
+      "title": "Téléchargez votre photo de profil",
+      "description": "Donnez vie à votre CV avec un impact visuel puissant.",
+      "ImageTypeErrorMessage": "Le type d'image n'est pas pris en charge",
+      "btnRemoveImage": "Supprimer l'image",
+      "btnChangeImage": "Changer l'image"
+    },
+    "informations": {
+      "title": "Ajouter Vos Informations",
+      "name": "Prénom",
+      "familyName": "Nom",
+      "email": "Email",
+      "phoneN": "N° de téléphone",
+      "indicatifPhone" : "Indicatif Téléphonique",
+      "country": "Pays",
+      "password": "Mot de passe",
+      "confirm": "Confirmer votre mot de passe"
+    },
+    "steps": {
+      "Language": "Language",
+      "photoUpload": "Photo de profil",
+      "informations": "Informations",
+      "skills": "Compétences",
+      "expertise": "Expertise",
+      "experiences": "Experiences"
+    },
+    "btnSave": "Enregistrer",
+    "btnSuivant": "Etape suivante",
+    "btnBack": "Retour",
+    "titles": {
+      "aboutMe": "A propos Moi"
+    },
+    "placeholders": {
+      "description": "Votre description",
+      "poste": "Poste Actuel",
+      "years": "Nombres d'années",
+      "langue": "Langue",
+      "repertoireLangues": "Répertoire des Langues",
+      "NomEmployeur": "Nom de l'employeur",
+      "NomClient": "Nom du client",
+      "contexte": "Contexte du projet",
+      "posteOccupee": "Poste occupée"
+    },
+    "deleteConfirmationUI": {
+      "title": "Êtes-vous sûr de vouloir supprimer votre profil ?",
+      "btnDelete": "Supprimer mon profil",
+      "btnCancel": "Garder mon profil"
+    },
+    "flags": {
+      "FR": {
+        "label": "FR",
+        "fullName": "Français",
+        "imageSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_France.svg/42px-Flag_of_France.svg.png",
+        "alt": "Drapeau de la France"
+      },
+      "EN": {
+        "label": "EN",
+        "fullName": "Anglais",
+        "imageSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/42px-Flag_of_the_United_States.svg.png",
+        "alt": "Drapeau des États-Unis"
+      },
+      "ES": {
+        "label": "ES",
+        "fullName": "Espagnol",
+        "imageSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Flag_of_Spain.svg/42px-Flag_of_Spain.svg.png",
+        "alt": "Drapeau de l'Espagne"
+      },
+      "IT": {
+        "label": "IT",
+        "fullName": "Italien",
+        "imageSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_of_Italy.svg/42px-Flag_of_Italy.svg.png",
+        "alt": "Drapeau de l'Italie"
+      },
+      "DE": {
+        "label": "DE",
+        "fullName": "Allemand",
+        "imageSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Germany.svg/42px-Flag_of_Germany.svg.png",
+        "alt": "Drapeau de l'Allemagne"
+      }
+    },
+    "sections": {
+      "formationAndCompetences": "Ajoutez vos formations et compétences",
+      "formationAndCompetencesSubtitle": "Les 3 formations les plus récentes et quatre compétences au maximum",
+      
+      "formations": {
+        "titleMin": "Formation",
+        "title": "Formation (Les 3 les plus récents)",
+        "typeLabel": "Type de Formation",
+        "fullTitle": "Type de Formation (Les 3 les plus récents)",
+        "libellePlaceholder": "Libellé de formation"
+      },
+      "competences": {
+        "title": "Compétences ( 4 Maximium )",
+        "placeholder": "Compétence ",
+        "selectedLabel": "Les compétences sélectionnées"
+      },
+      "expMetiers": {
+        "title": "Expertise Métiers ( 4 Maximium )",
+        "placeholder": "Expertise ",
+        "selectedLabel": "Les expertises métiers sélectionnées",
+        "addExpertise": "Ajoutez vos expertises",
+        "expMetiersSelected": "Les Expertises Métiers Sélectionnées"
+      },
+      "expLogicielles": {
+        "title": "Expertise Logicielles ( 6 Maximum )",
+        "placeholder": "Expertise ",
+        "expLogiciellesSelected": "Les Expertises Logicielles Sélectionnées"
+      },
+      "expTechniques": {
+        "title": "Expertise Techniques ( 8 Maximum )",
+        "placeholder": "Expertise ",
+        "expTechniquesSelected": "Les Expertises Techniques Sélectionnées"
+      }
+    },
+    "selectOptions": {
+      "formationTypes": {
+        "highSch": "Baccalauréat",
+        "bachelor": "Licence",
+        "master": "Master",
+        "engineering": "Ingénierie",
+        "doctorate": "Doctorat"
+      }
+    },
+    "buttons": {
+      "delete": {
+        "label": "Supprimer",
+        "icon": "bi bi-dash-circle"
+      },
+      "add": {
+        "label": "Ajouter",
+        "icon": "bi bi-plus-circle"
+      }
+    },
+    "expSignificatives": {
+      "section": {
+        "title": "Expériences Significatives",
+        "expertiseNumberLabel": "Expertise N°",
+        "employeurLabel": "Employeur",
+        "posteLabel": "Poste",
+        "fromDateLabel": "Date du début",
+        "endDateLabel": "Date du fin",
+        "endDateCurrent": "Présent",
+        "projetNumberLabel": "Projet N°",
+        "clientLabel": "Client",
+        "contexteLabel": "Contexte",
+        "tacheLabel": "Tache",
+        "etoile":"*",
+        "buttons": {
+          "deleteExpertise": {
+            "label": "Supprimer expertise N°",
+            "icon": "bi bi-dash-circle"
+          },
+          "addExpertise": {
+            "label": "Ajouter une expérience",
+            "icon": "bi bi-plus-circle"
+          },
+          "deleteProjet": {
+            "label": "Supprimer projet N°",
+            "icon": "bi bi-dash-circle"
+          },
+          "addProjet": {
+            "label": "Ajouter un projet",
+            "icon": "bi bi-plus-circle"
+          },
+          "deleteTache": {
+            "label": "Supprimer tache",
+            "icon": "bi bi-dash-circle"
+          },
+          "addTache": {
+            "label": "Ajouter tache",
+            "icon": "bi bi-plus-circle"
+          }
+        }
+      }
+    }
+  },
+  "resume": {
+    "button": {
+      "modify": "Modifier votre CV",
+      "download": "Télécharger votre CV"
+    }
+  },
+  "activiationPage": {
+    "message": "Votre compte est activé, merci de",
+    "loginBtn": "se connecter"
+  }
+}

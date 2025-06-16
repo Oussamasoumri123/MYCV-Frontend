@@ -1,0 +1,11 @@
+@keyframes sss {
+    50% {
+        opacity: .3;
+        transform: scale(0.98);
+    }
+}
+
+
+.loaderPageAnimation {
+    animation: sss 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

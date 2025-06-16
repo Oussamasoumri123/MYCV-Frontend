@@ -1,0 +1,69 @@
+.App {
+  text-align: center;
+  background-color: #f4f4f4;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hideInputNumberArrows::-webkit-outer-spin-button,
+.hideInputNumberArrows::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.hideInputNumberArrows {
+  -moz-appearance: textfield;
+}
+
+.forgotPasswordContainer input[type="password"]::-ms-reveal,
+.forgotPasswordContainer input[type="password"]::-ms-clear {
+  display: none;
+}
+
+.scrollBarHidden::-webkit-scrollbar {
+  display: none;
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+}
+
+.a4-page {
+  min-height: 210mm;
+  width: 297mm;
+  margin-inline: auto;
+  background-color: white;
+}

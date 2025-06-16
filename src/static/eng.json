@@ -1,0 +1,303 @@
+{
+  "main": {
+    "sign": {
+      "slides": {
+        "s1": "Optimize your professional profile in the blink of an eye with Teamwill's CV generator, simplifying the presentation of your skills and achievements within the company.",
+        "s2": "Upload your personalized CV with ease, enabling rapid updating and efficient management of your career path within the company thanks to our user-friendly platform.",
+        "s3": "Our platform centralizes member data, giving HR departments an overview to facilitate internal talent management and foster more transparent collaboration within the company."
+      },
+      "labels": {
+        "name": "First Name",
+        "familyName": "Last Name",
+        "email": "Professional Email Address",
+        "country": {
+          "empty": {
+            "label": "Country",
+            "value": ""
+          },
+          "tunisia": {
+            "label": "Tunisia +216",
+            "value": "TN"
+          },
+          "france": {
+            "label": "France +33",
+            "value": "FR"
+          }
+        },
+        "phoneN": "Phone Number",
+        "password": "Password",
+        "confirm": "Confirm Your Password",
+        "mainTitle": "Sign Up"
+      },
+      "placeholders": {
+        "name": "First Name",
+        "familyName": "Last Name",
+        "phoneN": "Phone Number",
+        "password": "Password",
+        "confirm": "Confirm Your Password",
+        "email": "first.last@teawillgroup.com"
+      },
+      "notifications": {
+        "emailExist": "Email already exists!",
+        "successMessage": "This is a success message!",
+        "emailNotFound": "not found",
+        "incorrectPassword": "incorrect password",
+        "errorServeur": "Server Error"
+      },
+      "links": {
+        "forgotPassword": "Forgot your password?",
+        "createNewAccount": "Create new account"
+      },
+      "button": {
+        "signup": "Sign Up",
+        "login": "Log In"
+      }
+    }
+  },
+  "forgotPassword": {
+    "title": "Forgot Password?",
+    "description": "No worries, we'll send you reset instructions.",
+    "label": "Email",
+    "placeholder": "Enter your email",
+    "btnSubmit": "Reset Password",
+    "backTo": "Back to",
+    "login": "Sign in",
+    "successTab": {
+      "title": "Check your email",
+      "description": "inbox for instructions from us on how to reset your password.",
+      "check": "Check your"
+    },
+    "errors": {
+      "invalidEmail": "Invalid email",
+      "noAccountAssociated": "There is no account associated with this email",
+      "emailRequired": "Email is required"
+    }
+  },
+  "handleChangePassword": {
+    "title": "Change password",
+    "InOrderTo": "In order to",
+    "protectAccount": "protect your account",
+    "makeSure": "make sure your password",
+    "passwordLength": "Is longer than or equal to 8 characters.",
+    "passwordPattern": "Contain at least one lowercase letter, one uppercase letter, one special character, and one digit.",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm password",
+    "backTo": "Back to",
+    "signIn": "Sign in",
+    "passwordReset": "Password reset",
+    "successReset": "Your password has been successfully reset.",
+    "clickBelow": "Click below to Sign in",
+    "submitBtn": "Change Password"
+  },
+  "navbar": {
+    "brand": {
+      "url": "/",
+      "imageSrc": "https://res.cloudinary.com/dwmnu5403/image/upload/v1688379784/Teamwill/assets/logo-teamwill-couleur_ltppsw.svg",
+      "imageAlt": "MDB Logo"
+    },
+    "buttons": {
+      "profile": "Profile",
+      "logout": "Log Out",
+      "signup": "Sign Up",
+      "signin": "Log In"
+    }
+  },
+  "home": {
+    "image": {
+      "src": "https://res.cloudinary.com/dwmnu5403/image/upload/v1688379736/Teamwill/assets/Alia-sellami_vqla2c.png",
+      "alt": "AliaSellami",
+      "width": "100%"
+    },
+    "titles": {
+      "mainTitle": "Delivery Center"
+    },
+    "paragraph": {
+      "mainParagraph": "Remember that your professional story is unique, and we're here to support you every step of the way. Express yourself, stand out, because it's in diversity that Teamwill finds its strength. Welcome aboard Teamwill CV , where every CV tells an exceptional story!"
+    },
+    "signature": {
+      "author": "Alia Sellami",
+      "fontWeight": 300
+    }
+  },
+  "footer": {
+    "copyright": "© Copyright Teamwill",
+    "socialMedia": {
+      "email": {
+        "url": "mailto:",
+        "iconClass": "bi bi-at"
+      },
+      "youtube": {
+        "url": "https://www.youtube.com/@teamwill1518",
+        "iconClass": "bi bi-youtube"
+      },
+      "linkedin": {
+        "url": "https://www.linkedin.com/company/teamwill/",
+        "iconClass": "bi bi-linkedin"
+      }
+    }
+  },
+  "profile": {
+    "selectLanguage": {
+      "title": "Choose your CV language"
+    },
+    "profileImage": {
+      "src": "https://img.icons8.com/ios/250/user-male-circle--v1.png",
+      "alt": "User-profile",
+      "title": "Upload your profile photo",
+      "description": "Bring your CV to life with a powerful visual impact.",
+      "ImageTypeErrorMessage": "Image type is not supported",
+      "btnRemoveImage": "Remove image",
+      "btnChangeImage": "Change image"
+    },
+    "steps": {
+      "Language": "Language",
+      "photoUpload": "Photo upload",
+      "informations": "Informations",
+      "skills": "Skills",
+      "expertise": "Expertise",
+      "experiences": "Experiences"
+    },
+    "btnSave": "Save",
+    "btnSuivant": "Next step",
+    "btnBack": "Back",
+    "titles": {
+      "aboutMe": "About Me"
+    },
+    "placeholders": {
+      "description": "Your description",
+      "poste": "Current Position",
+      "years": "Number of Years",
+      "langue": "Language",
+      "NomEmployeur": "Employer's Name",
+      "NomClient": "Client's Name",
+      "contexte": "Project Context",
+      "posteOccupee": "Occupied Position"
+    },
+    "deleteConfirmationUI": {
+      "title": "Are you sure you want to delete your account ?",
+      "btnDelete": "Delete my account",
+      "btnCancel": "Keep my account"
+    },
+    "flags": {
+      "FR": {
+        "label": "FR",
+        "imageSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_France.svg/42px-Flag_of_France.svg.png",
+        "alt": "Flag of France"
+      },
+      "EN": {
+        "label": "EN",
+        "imageSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/42px-Flag_of_the_United_States.svg.png",
+        "alt": "Flag of the United States"
+      },
+      "ES": {
+        "label": "ES",
+        "imageSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Flag_of_Spain.svg/42px-Flag_of_Spain.svg.png",
+        "alt": "Flag of Spain"
+      },
+      "IT": {
+        "label": "IT",
+        "imageSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_of_Italy.svg/42px-Flag_of_Italy.svg.png",
+        "alt": "Flag of Italy"
+      },
+      "DE": {
+        "label": "DE",
+        "imageSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Germany.svg/42px-Flag_of_Germany.svg.png",
+        "alt": "Flag of Germany"
+      }
+    },
+    "sections": {
+      "formations": {
+        "title": "Education (Top 3 most recent)",
+        "typeLabel": "Type of Education",
+        "libellePlaceholder": "Label"
+      },
+      "competences": {
+        "title": "Skills (Max 4)",
+        "placeholder": "Skill"
+      },
+      "expMetiers": {
+        "title": "Industry Expertise (Max 4)",
+        "placeholder": "Expertise"
+      },
+      "expLogicielles": {
+        "title": "Software Expertise (Max 4)",
+        "placeholder": "Expertise"
+      },
+      "expTechniques": {
+        "title": "Technical Expertise (Max 4)",
+        "placeholder": "Expertise"
+      }
+    },
+    "selectOptions": {
+      "formationTypes": {
+        "highSch": "High School Diploma",
+        "bachelor": "Bachelor's Degree",
+        "master": "Master's Degree",
+        "engineering": "Engineering Degree",
+        "doctorate": "Doctorate"
+      }
+    },
+    "buttons": {
+      "delete": {
+        "label": "Delete",
+        "icon": "bi bi-dash-circle"
+      },
+      "add": {
+        "label": "Add",
+        "icon": "bi bi-plus-circle"
+      }
+    },
+    "expSignificatives": {
+      "section": {
+        "title": "Significant Experiences",
+        "expertiseNumberLabel": "Expertise No.",
+        "employerLabel": "Employer",
+        "positionLabel": "Position",
+        "fromDateLabel": "Start Date",
+        "endDateLabel": "End Date",
+        "endDateCurrent": "Present (Current)",
+        "projectNumberLabel": "Project No.",
+        "clientLabel": "Client",
+        "contextLabel": "Context",
+        "taskLabel": "Task",
+        "etoile":"*",
+        "buttons": {
+          "deleteExpertise": {
+            "label": "Delete expertise No.",
+            "icon": "bi bi-dash-circle"
+          },
+          "addExpertise": {
+            "label": "Add expertise",
+            "icon": "bi bi-plus-circle"
+          },
+          "deleteProject": {
+            "label": "Delete project No.",
+            "icon": "bi bi-dash-circle"
+          },
+          "addProject": {
+            "label": "Add project",
+            "icon": "bi bi-plus-circle"
+          },
+          "deleteTask": {
+            "label": "Delete task",
+            "icon": "bi bi-dash-circle"
+          },
+          "addTask": {
+            "label": "Add task",
+            "icon": "bi bi-plus-circle"
+          }
+        }
+      }
+    }
+  },
+  "resume": {
+    "button": {
+      "modify": "Modify your resume",
+      "download": "Download your resume"
+    }
+  },
+  "activiationPage": {
+    "message": "Your account is activated, please",
+    "loginBtn": "Log In"
+  }
+}

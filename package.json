@@ -1,0 +1,71 @@
+{
+  "name": "cv",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@reduxjs/toolkit": "^1.9.5",
+    "@splidejs/react-splide": "^0.7.12",
+    "@splidejs/splide": "^4.1.4",
+    "@testing-library/jest-dom": "^5.16.5",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "axios": "^1.4.0",
+    "date-fns": "^3.6.0",
+    "dayjs": "^1.11.8",
+    "email-validator": "^2.0.4",
+    "file-saver": "^2.0.5",
+    "install": "^0.13.0",
+    "jspdf": "^2.5.1",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.331.0",
+    "mkcert": "^3.0.0",
+    "moment": "^2.29.4",
+    "notistack": "^3.0.1",
+    "npm": "^9.6.7",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^3.9.179",
+    "react": "^18.2.0",
+    "react-datepicker": "^4.13.0",
+    "react-dom": "^18.2.0",
+    "react-joyride": "^2.7.2",
+    "react-modal": "^3.16.1",
+    "react-pdf": "^7.3.3",
+    "react-redux": "^8.0.7",
+    "react-router-dom": "^6.11.2",
+    "react-scripts": "5.0.1",
+    "react-select": "^5.8.0",
+    "styled-components": "^5.3.11",
+    "sweetalert2": "^11.10.5",
+    "swiper": "^11.0.5",
+    "tw-elements-react": "^1.0.0-alpha2",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "tailwindcss": "^3.3.5"
+  }
+}

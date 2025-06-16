@@ -1,0 +1,24 @@
+label {
+  text-align: left;
+  display: block;
+}
+.btn-custom {
+  background-color: #93a84c;
+  color: #fff;
+}
+.btn-custom:hover {
+  background-color: #fff;
+  border-color: #93a84c;
+  color: #93a84c;
+}
+/* Works for Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Works for Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}

@@ -1,0 +1,77 @@
+.hideScrollBar::-webkit-scrollbar {
+    display: none;
+}
+
+.formRightBanner {
+    height: 100%;
+    background-color: #93a84c;
+    justify-content: center;
+    align-items: center;
+}
+
+.formRightBanner .slider {
+    scroll-behavior: smooth;
+    flex: none;
+    align-items: center;
+    overflow: scroll;
+    display: flex;
+    scroll-snap-type: x var(--tw-scroll-snap-strictness);
+    width: 100%;
+}
+
+.formRightBanner .slider .slidElement {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    scroll-snap-align: center;
+    align-items: center;
+    flex: none;
+    justify-content: center;
+}
+
+.formRightBanner .slider .slidElement .imgSlid {
+    width: 60%;
+    aspect-ratio: 1;
+}
+
+
+.formRightBanner .slider .slidElement .content {
+    color: white;
+    letter-spacing: 0.05em;
+    font-size: 18px;
+    text-align: center;
+    width: 75%;
+}
+
+.formRightBanner .circles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    top: 40px;
+}
+
+.formRightBanner .circles>*+* {
+    margin-left: 12px;
+}
+
+.formRightBanner .circlesElement {
+    height: 15px;
+    width: 15px;
+    background-color: white;
+    border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.formRightBanner .circlesElement div {
+    height: 9px;
+    width: 9px;
+    flex: none;
+    background-color: #93a84c;
+    border-radius: 100%;
+    margin: 0;
+    padding: 0;
+}

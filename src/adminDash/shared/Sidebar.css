@@ -1,0 +1,87 @@
+.burger.notActive {
+    height: 4px;
+    width: 17px;
+    border-radius: 5px;
+    background-color: #bfcc8a;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.burger.active {
+    height: 4px;
+    width: 17px;
+    border-radius: 5px;
+    position: relative;
+    transition: all 0.2s;
+    opacity: 1;
+}
+
+.burger.active::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: 0;
+    height: 4px;
+    width: 25px;
+    border-radius: 5px;
+    background-color: #bfcc8a;
+    transform: rotate(-45deg) translate(6px, -6px);
+    transition: transform 0.2s;
+}
+
+.burger.active::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    right: 0;
+    height: 4px;
+    width: 25px;
+    border-radius: 5px;
+    background-color: #bfcc8a;
+    transform: rotate(45deg) translate(5px, 6px);
+    transition: transform 0.2s;
+}
+
+.burger.notActive::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: 0;
+    height: 4px;
+    width: 25px;
+    border-radius: 5px;
+    background-color: #bfcc8a;
+    transform: rotate(0) translate(0, 0);
+    transition: transform 0.2s;
+}
+
+.burger.notActive::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    right: 0;
+    height: 4px;
+    width: 25px;
+    border-radius: 5px;
+    background-color: #bfcc8a;
+    transform: rotate(0) translate(0, 0);
+    transition: transform 0.2s;
+}
+
+#sideBar {
+    white-space: no-wrap;
+    height: calc(100dvh - 4rem);
+}
+
+@media screen and (max-width:767px) {
+    #sideBar.active {
+        width: 100%;
+        transition-duration: 300ms;
+    }
+
+
+    #sideBar.notActive {
+        width: 0;
+        transition-duration: 300ms
+    }
+}
