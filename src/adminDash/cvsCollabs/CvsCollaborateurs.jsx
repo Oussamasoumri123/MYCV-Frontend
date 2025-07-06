@@ -985,6 +985,14 @@ const CvsCollaborateurs = () => {
   }
 
   const previewCv = (profile) => {
+    console.log("Navigating to preview with profile:", profile) // Debug log
+    console.log("Profile structure:", {
+      hasValue: !!profile.value,
+      hasUser: !!profile.value?.user,
+      profileId: profile.value?._id,
+      userId: profile.value?.user?._id,
+    }) // Debug log
+  
     history("preview", { state: profile })
   }
 
