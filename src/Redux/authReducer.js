@@ -1,16 +1,36 @@
-import { createSlice } from "@reduxjs/toolkit";
-import axios from "../httpCommon";
+import { createSlice } from "@reduxjs/toolkit"
+import axios from "../httpCommon"
 
+// Updated logout function - no backend call needed for JWT
 export const logout = () => {
-  return async function (dispatch) {
-    return await axios
-      .get("/logout", {
-        withCredentials: true,
-      })
-      .then((res) => dispatch(authActions.notauthentified()))
-      .catch((err) => console.log(err));
-  };
-};
+  return async (dispatch) => {
+    try {
+      // Make the logout request to clear the server-side cookie
+      await axios.post(
+        "/logout",
+        {},
+        {
+          withCredentials: true,
+        },
+      )
+
+      // Clear any client-side storage
+      localStorage.removeItem("token")
+      localStorage.removeItem("refreshToken")
+      sessionStorage.removeItem("token")
+
+      // Clear axios default headers
+      delete axios.defaults.headers.common["Authorization"]
+
+      // Dispatch the logout action
+      dispatch(authActions.notauthentified())
+    } catch (err) {
+      console.log("Logout error:", err)
+      // Even if the server request fails, clear the client state
+      dispatch(authActions.notauthentified())
+    }
+  }
+}
 
 const authSlice = createSlice({
   name: "auth",
@@ -25,31 +45,34 @@ const authSlice = createSlice({
       pays: "",
       profilid: null,
       type: "",
-      _id: ""
+      _id: "",
     },
   },
   reducers: {
     authentified(state, action) {
-      state.isAuth = true;
+      state.isAuth = true
       state.isChecking = false
-      state.user = action.payload;
+      state.user = action.payload
     },
     notauthentified(state) {
-      state.isAuth = false;
+      state.isAuth = false
       state.isChecking = false
       state.user = {
-        firstname: "",
-        lastname: "",
-        phone: 0,
+        prenom: "",
+        nom: "",
+        telephone: 0,
         email: "",
-        type: ""
-      };
+        pays: "",
+        profilid: null,
+        type: "",
+        _id: "",
+      }
     },
     updateuser(state, action) {
-      state.user[action.payload.type] = action.payload.value;
+      state.user[action.payload.type] = action.payload.value
     },
   },
-});
+})
 
-export const authActions = authSlice.actions;
-export default authSlice;
+export const authActions = authSlice.actions
+export default authSlice
