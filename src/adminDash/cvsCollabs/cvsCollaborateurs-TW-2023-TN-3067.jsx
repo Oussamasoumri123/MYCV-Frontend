@@ -1290,18 +1290,18 @@ const CvsCollabs = () => {
                                     }
                                   </th>
                                   <th className="py-2 text-center text-neutral-700 border-b border-white">
-                                    {profile?.value?.grade?.gradeName ?
-                                      <span className='text-sm'>{profile?.value?.grade?.gradeName}</span>
-                                      :
-                                      <p className='px-2'>  --  </p>
-                                    }
+                                    {profile?.value?.grade?.gradeName ? (
+                                      <span className="text-sm">{profile?.value?.grade?.gradeName}</span>
+                                    ) : (
+                                      <p className="px-2"> -- </p>
+                                    )}
                                   </th>
                                   <th className="py-2 text-center text-neutral-700 border-b border-white">
-                                    {profile?.value?.poste?.name ?
-                                      <span className='text-sm'>{profile?.value?.poste?.name}</span>
-                                      :
-                                      <p className='px-2'>  --  </p>
-                                    }
+                                    {profile?.value?.poste?.posteName ? (
+                                      <span className="text-sm">{profile?.value?.poste?.posteName}</span>
+                                    ) : (
+                                      <p className="px-2"> -- </p>
+                                    )}
                                   </th>
                                   <th className="py-2 text-center text-neutral-700 border-b bg-white flex items-center justify-center gap-x-2">
                                       <button className="text-gray-700 text-center transition-colors duration-200 hover:text-greenTW focus:outline-none disabled:cursor-not-allowed">

@@ -1,7 +1,7 @@
-import React from 'react'
+import React from "react"
 
 const CvStyles = React.memo(() => {
-    const styles = `
+  const styles = `
             @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
             .font-montserrat {
                 font-family: "Montserrat", serif;
@@ -28,11 +28,7 @@ const CvStyles = React.memo(() => {
                 font-style: normal;
             }
     `
-    return (
-        <style>
-            {styles}
-        </style>
-    )
+  return <style>{styles}</style>
 })
 
 export default CvStyles

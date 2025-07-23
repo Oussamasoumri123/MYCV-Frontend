@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit"
 import axios from "../httpCommon"
+import { profileActions } from "./profileReducer"
 
 // Updated logout function - no backend call needed for JWT
 export const logout = () => {
@@ -24,10 +25,11 @@ export const logout = () => {
 
       // Dispatch the logout action
       dispatch(authActions.notauthentified())
+      dispatch(profileActions.resetProfil())
     } catch (err) {
-      console.log("Logout error:", err)
       // Even if the server request fails, clear the client state
       dispatch(authActions.notauthentified())
+      dispatch(profileActions.resetProfil())
     }
   }
 }

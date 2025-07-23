@@ -20,89 +20,129 @@ const PagePreview = () => {
   const [cvData, setCvData] = useState({ user: null, profile: null })
 
   useLayoutEffect(() => {
-    console.log("Location state:", location?.state) // Debug log
+    let profileData, userData
 
-    // FIXED: Handle both old MongoDB structure and new Oracle structure
+    // Determine source of profile data (location.state or Redux)
     if (location?.state) {
-      let profileData, userData
-
-      // Check if it's the old structure (location.state.value) or new structure (location.state directly)
+      // Handle data coming from location.state (e.g., from CvsCollaborateurs or direct navigation)
       if (location.state.value) {
         // New Oracle structure from CvsCollaborateurs
         profileData = { ...location.state.value }
         userData = profileData.user
         delete profileData.user
       } else if (location.state.label && location.state.value) {
-        // New Oracle structure from CvsCollaborateurs
+        // New Oracle structure from CvsCollaborateurs (another variation)
         profileData = { ...location.state.value }
         userData = profileData.user
         delete profileData.user
       } else {
-        // Direct profile object
+        // Direct profile object (e.g., from Redux state passed via navigate)
         profileData = { ...location.state }
         userData = profileData.user
         delete profileData.user
       }
-
-      console.log("Profile data:", profileData) // Debug log
-      console.log("User data:", userData) // Debug log
-
-      // FIXED: Ensure user has _id field - use email as fallback identifier
-      if (userData && !userData._id) {
-        // Create a temporary _id from email or use a placeholder
-        userData._id = userData.email || userData.id || "temp-user-id"
-      }
-
-      // Process expSignificatives dates if they exist
-      if (profileData.expSignificatives && Array.isArray(profileData.expSignificatives)) {
-        profileData.expSignificatives = profileData.expSignificatives.map((experience) => ({
-          ...experience,
-          expperiode: {
-            from: new Date(experience.expperiode?.from || Date.now()),
-            to: experience.expperiode?.to === "current" ? "current" : new Date(experience.expperiode?.to || Date.now()),
-          },
-          projets:
-            experience.projets?.map((project) => ({
-              ...project,
-              pjtperiode: {
-                from: new Date(project.pjtperiode?.from || Date.now()),
-                to: project.pjtperiode?.to === "current" ? "current" : new Date(project.pjtperiode?.to || Date.now()),
-              },
-            })) || [],
-        }))
-      }
-
-      // Process expSignificatives_en dates if they exist
-      if (profileData.expSignificatives_en && Array.isArray(profileData.expSignificatives_en)) {
-        profileData.expSignificatives_en = profileData.expSignificatives_en.map((experience) => ({
-          ...experience,
-          expperiode: {
-            from: new Date(experience.expperiode?.from || Date.now()),
-            to: experience.expperiode?.to === "current" ? "current" : new Date(experience.expperiode?.to || Date.now()),
-          },
-          projets:
-            experience.projets?.map((project) => ({
-              ...project,
-              pjtperiode: {
-                from: new Date(project.pjtperiode?.from || Date.now()),
-                to: project.pjtperiode?.to === "current" ? "current" : new Date(project.pjtperiode?.to || Date.now()),
-              },
-            })) || [],
-        }))
-      }
-
-      console.log("Final userData with _id:", userData) // Debug log
-      console.log("Final profileData with _id:", profileData) // Debug log
-
-      setCvData({ user: userData, profile: profileData })
     } else if (user && profile) {
-      setCvData({ user, profile })
+      // Data comes directly from Redux state (e.g., after login)
+      profileData = { ...profile } // Create a mutable copy
+      userData = { ...user } // Create a mutable copy
+    } else {
+      // No data available yet, return early
+      return
     }
-  }, [location?.state])
+
+    // Ensure user has _id field - use email as fallback identifier
+    if (userData && !userData._id) {
+      userData._id = userData.email || userData.id || "temp-user-id"
+    }
+
+    // Process expSignificatives dates if they exist
+    if (profileData.expSignificatives && Array.isArray(profileData.expSignificatives)) {
+      profileData.expSignificatives = profileData.expSignificatives.map((experience) => ({
+        ...experience,
+        expperiode: {
+          from: experience.expperiode?.from ? new Date(experience.expperiode.from) : null,
+          to:
+            experience.expperiode?.to === "current"
+              ? "current"
+              : experience.expperiode?.to
+                ? new Date(experience.expperiode.to)
+                : null,
+        },
+        projets:
+          experience.projets?.map((project) => ({
+            ...project,
+            pjtperiode: {
+              from: project.pjtperiode?.from ? new Date(project.pjtperiode.from) : null,
+              to:
+                project.pjtperiode?.to === "current"
+                  ? "current"
+                  : project.pjtperiode?.to
+                    ? new Date(project.pjtperiode.to)
+                    : null,
+            },
+          })) || [],
+      }))
+    }
+
+    // Process expSignificatives_en dates if they exist
+    if (profileData.expSignificatives_en && Array.isArray(profileData.expSignificatives_en)) {
+      profileData.expSignificatives_en = profileData.expSignificatives_en.map((experience) => ({
+        ...experience,
+        expperiode: {
+          from: experience.expperiode?.from ? new Date(experience.expperiode.from) : null,
+          to:
+            experience.expperiode?.to === "current"
+              ? "current"
+              : experience.expperiode?.to
+                ? new Date(experience.expperiode.to)
+                : null,
+        },
+        projets:
+          experience.projets?.map((project) => ({
+            ...project,
+            pjtperiode: {
+              from: project.pjtperiode?.from ? new Date(project.pjtperiode.from) : null,
+              to:
+                project.pjtperiode?.to === "current"
+                  ? "current"
+                  : project.pjtperiode?.to
+                    ? new Date(project.pjtperiode.to)
+                    : null,
+            },
+          })) || [],
+      }))
+    }
+
+    // Parse formations and formations_en if they are strings and ensure they are arrays
+    if (typeof profileData.formations === "string") {
+      try {
+        profileData.formations = JSON.parse(profileData.formations)
+      } catch (e) {
+        console.error("Failed to parse profileData.formations:", e)
+        profileData.formations = []
+      }
+    }
+    if (!Array.isArray(profileData.formations)) {
+      profileData.formations = []
+    }
+
+    if (typeof profileData.formations_en === "string") {
+      try {
+        profileData.formations_en = JSON.parse(profileData.formations_en)
+      } catch (e) {
+        console.error("Failed to parse profileData.formations_en:", e)
+        profileData.formations_en = []
+      }
+    }
+    if (!Array.isArray(profileData.formations_en)) {
+      profileData.formations_en = []
+    }
+
+    setCvData({ user: userData, profile: profileData })
+  }, [location?.state, user, profile])
 
   const [screenDPI, setScreenDPI] = useState(null)
   useLayoutEffect(() => {
-    // FIXED: Check for user and profile existence more reliably
     if (!screenDPI && cvData.profile?._id && cvData.user && (cvData.user._id || cvData.user.email)) {
       const inchElement = document.createElement("div")
       inchElement.style.width = "1in"
@@ -111,7 +151,7 @@ const PagePreview = () => {
       document.body.removeChild(inchElement)
       setScreenDPI(DPI)
     }
-  }, [cvData])
+  }, [cvData, screenDPI])
 
   const { doRequest: downloadPdfRequest, isLoading } = useRequest({
     url: `/generate-pptr-pdf`,
@@ -147,10 +187,6 @@ const PagePreview = () => {
     downloadPdfRequest({ htmlContent: completContent })
   }
 
-  // Debug: Show what data we have
-  console.log("Final cvData:", cvData)
-
-  // FIXED: More flexible check for user and profile data
   if (!cvData.profile?._id || !cvData.user || (!cvData.user._id && !cvData.user.email)) {
     return (
       <div className="flex items-center justify-center min-h-screen">

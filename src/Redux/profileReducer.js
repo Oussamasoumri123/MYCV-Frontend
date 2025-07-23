@@ -40,7 +40,7 @@ const profileSlice = createSlice({
       state.poste = profil.poste || null;
       state.experienceYears = profil.experienceYears
       state.images = profil.images;
-      state.langues = profil.langues;
+      state.langues = typeof profil.langues === "string" ? JSON.parse(profil.langues) : profil.langues;
       state.formations = profil.formations;
       state.formations_en = profil.formations_en;
       state.expMetiers = profil.expMetiers;

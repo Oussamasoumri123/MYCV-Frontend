@@ -26,7 +26,7 @@ const UpdateProfileInfo = () => {
     const user = useSelector((state) => state.auth.user);
     console.log("user", user)
     console.log("profile", profile)
-    const [eventType, setEventType] = useState("editing");
+    const [eventType, setEventType] = useState("disabled");
     const [isValid, setIsValid] = useState(true)
     const [errorMessage, setErrorMessage] = useState("");
     const [grades, setGrades] = useState([])
@@ -77,9 +77,8 @@ const UpdateProfileInfo = () => {
     };
 
     //langue
-    const updateLangue = (e) => {
-        // update form data languages.name
 
+    const updateLangue = (e) => {
         dispatch(
             profileActions.updateLangue({
                 name: e.target.name,
@@ -96,7 +95,8 @@ const UpdateProfileInfo = () => {
                 setGrades(data.message)
             }
         }
-    })
+    });
+
     const { doRequest: getMetiersList } = useRequest({
         url: "/metier/getAllMetiers",
         method: "get",
@@ -105,7 +105,7 @@ const UpdateProfileInfo = () => {
                 setMetiers(data.message)
             }
         }
-    })
+    });
     // const gradeOptions = grades?.map((element) => ({ value: element.gradeName, label: element.gradeName }))
     // const metierOptions = metiers?.map((element) => ({ value: element.metierName, label: element.metierName }))
 
@@ -250,11 +250,11 @@ const UpdateProfileInfo = () => {
                                                     name="color"
                                                     onChange={handleSelectPosteChange}
                                                     options={posteOptions}
+                                                    isDisabled={eventType === "disabled"}
                                                     styles={{
                                                         control: (provided, state) => ({
                                                             ...provided,
-                                                            backgroundColor: "white",
-                                                            // borderColor: state.isFocused ? "#93a84f" : "#93a84f",
+                                                            backgroundColor: eventType === "disabled" ? "#f3f3f3" : "white",
                                                             position: "relative",
                                                             zIndex: 3,
                                                         }),
@@ -287,6 +287,7 @@ const UpdateProfileInfo = () => {
                                                 defaultValue={(type === "create" ? CreateContext.formData : profile).experienceYears}
                                                 onChange={(e) => updatePosteYearsInfo(e)}
                                                 min={0}
+                                                readOnly={eventType === "disabled"}
                                             />
                                         </div>
                                     </div>
@@ -311,10 +312,11 @@ const UpdateProfileInfo = () => {
                                             name="color"
                                             onChange={handleMetierChange}
                                             options={metierOptions}
+                                            isDisabled={eventType === "disabled"}
                                             styles={{
                                                 control: (provided, state) => ({
                                                     ...provided,
-                                                    backgroundColor: "white",
+                                                    backgroundColor: eventType === "disabled" ? "#f3f3f3" : "white",
                                                     borderColor: state.isFocused ? "#93a84f" : "#93a84f",
                                                     position: "relative",
                                                     zIndex: 3,
@@ -350,10 +352,11 @@ const UpdateProfileInfo = () => {
                                             name="color"
                                             onChange={handleGradeChange}
                                             options={gradeOptions}
+                                            isDisabled={eventType === "disabled"}
                                             styles={{
                                                 control: (provided, state) => ({
                                                     ...provided,
-                                                    backgroundColor: "white",
+                                                    backgroundColor: eventType === "disabled" ? "#f3f3f3" : "white",
                                                     borderColor: state.isFocused ? "#93a84f" : "#93a84f",
                                                     position: "relative",
                                                     zIndex: 3,
@@ -430,6 +433,7 @@ const UpdateProfileInfo = () => {
                                                     id="FR"
                                                     name="FR"
                                                     onChange={updateLangue}
+                                                    disabled={eventType === "disabled"}
                                                 />
                                                 <img
                                                     className="w-6 h-4"
@@ -448,6 +452,7 @@ const UpdateProfileInfo = () => {
                                                     id="EN"
                                                     name="EN"
                                                     onChange={updateLangue}
+                                                    disabled={eventType === "disabled"}
                                                 />
                                                 <img
                                                     className="w-6 h-4"
@@ -466,6 +471,7 @@ const UpdateProfileInfo = () => {
                                                     id="ES"
                                                     name="ES"
                                                     onChange={updateLangue}
+                                                    disabled={eventType === "disabled"}
                                                 />
                                                 <img
                                                     className="w-6 h-4"
@@ -484,6 +490,7 @@ const UpdateProfileInfo = () => {
                                                     id="IT"
                                                     name="IT"
                                                     onChange={updateLangue}
+                                                    disabled={eventType === "disabled"}
                                                 />
                                                 <img
                                                     className="w-6 h-4"
@@ -502,6 +509,7 @@ const UpdateProfileInfo = () => {
                                                     id="DE"
                                                     name="DE"
                                                     onChange={updateLangue}
+                                                    disabled={eventType === "disabled"}
                                                 />
                                                 <img
                                                     className="w-6 h-4"

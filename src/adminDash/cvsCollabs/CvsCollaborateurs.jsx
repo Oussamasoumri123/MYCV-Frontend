@@ -984,16 +984,28 @@ const CvsCollaborateurs = () => {
     )
   }
 
-  const previewCv = (profile) => {
-    console.log("Navigating to preview with profile:", profile) // Debug log
-    console.log("Profile structure:", {
-      hasValue: !!profile.value,
-      hasUser: !!profile.value?.user,
-      profileId: profile.value?._id,
-      userId: profile.value?.user?._id,
-    }) // Debug log
-  
-    history("preview", { state: profile })
+
+  const previewCv = async (profile) => {
+    // Get the profile ID
+    const profileId = profile?.value?._id || profile?.value?.id || profile?._id || profile?.id;
+    if (!profileId) {
+      alert("Impossible de trouver l'ID du profil.");
+      return;
+    }
+
+    try {
+      // Fetch the full profile from the backend (correct endpoint)
+      const response = await axios.get(`/profil/preview/${profileId}`);
+      if (response.status === 200 && response.data.profile) {
+        // Pass the full profile to the preview page (user is already inside profile)
+        history("preview", { state: { ...response.data.profile } });
+      } else {
+        alert("Impossible de charger le profil complet.");
+      }
+    } catch (err) {
+      alert("Erreur lors du chargement du profil complet.");
+      console.error(err);
+    }
   }
 
   return (
@@ -1475,8 +1487,8 @@ const CvsCollaborateurs = () => {
                         )}
                       </th>
                       <th className="py-2 text-center text-neutral-700 border-b border-white">
-                        {profile?.value?.poste?.name ? (
-                          <span className="text-sm">{profile?.value?.poste?.name}</span>
+                        {profile?.value?.poste?.posteName ? (
+                          <span className="text-sm">{profile?.value?.poste?.posteName}</span>
                         ) : (
                           <p className="px-2"> -- </p>
                         )}

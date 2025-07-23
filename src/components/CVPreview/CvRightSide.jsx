@@ -16,7 +16,6 @@ const CvRightSide = ({ screenDPI, profile, user, cvLanguage }) => {
     const processCv = async () => {
       const pdfContainer = document.getElementById("pdfPreviewContainer")
       const container = document.getElementById("previewRightSide")
-      // FIXED: More flexible check for user and profile existence
       if (
         !isMounted.current &&
         screenDPI &&
@@ -107,14 +106,20 @@ const CvRightSide = ({ screenDPI, profile, user, cvLanguage }) => {
       }
     }
     processCv()
-  }, [screenDPI, profile, user]) // Updated dependency array
+  }, [screenDPI, profile, user])
 
-  // FIXED: More flexible check for user and profile existence
   if (!profile?._id || !user || (!user._id && !user.email)) return <></>
+
+  const formatDate = (date) => {
+    if (!date) return ""
+    if (date === "current") return cvLanguage === "fr" ? "Présent" : "Present"
+    const options = { day: "2-digit", month: "short", year: "numeric" }
+    return new Date(date).toLocaleDateString(cvLanguage === "fr" ? "fr-FR" : "en-US", options)
+  }
 
   return cvLanguage === "fr" ? (
     <div id="previewRightSide" className="bg-[#F2F2F2] flex flex-col w-[70%] h-[185mm] ml-auto px-7 p-3">
-      {profile.competences && profile.competences.length !== 0 && (
+      {Array.isArray(profile.competences) && profile.competences.length !== 0 && (
         <div className="flex flex-col w-full">
           <h2 className="text-lg text-[#046167] font-montserrat-bold mb-2 text-left">Principales compétences</h2>
           <div className="grid grid-cols-2 gap-1 w-full">
@@ -129,49 +134,46 @@ const CvRightSide = ({ screenDPI, profile, user, cvLanguage }) => {
           </div>
         </div>
       )}
-      {profile.expSignificatives && profile.expSignificatives?.length !== 0 && (
+      {Array.isArray(profile.expSignificatives) && profile.expSignificatives?.length !== 0 && (
         <div className="flex mt-3 flex-col w-full text-left">
           <h2 className="text-lg w-full text-[#046167] font-montserrat-bold">Expériences significatives</h2>
           <div className="flex flex-col">
             {profile.expSignificatives.map((experience, index) => {
-              const experienceStartDate = experience.expperiode.from.toUTCString().split(" ")
-              const startDate = `${experienceStartDate[1]} ${experienceStartDate[2]} ${experienceStartDate[3]}`
-              const experienceEndDate =
-                experience.expperiode.to instanceof Date
-                  ? experience.expperiode.to.toUTCString().split(" ").slice(1, 4).join(" ")
-                  : "Présent"
+              const startDate = formatDate(experience.expperiode.from)
+              const endDate = formatDate(experience.expperiode.to)
               return (
                 <div key={index}>
                   <p className="font-montserrat-semibold w-full text-left text-sm text-black">
-                    {experience.employeur} - de {startDate} {experienceEndDate === "Présent" ? "jusqu'à" : "à"}{" "}
-                    {experienceEndDate} - {experience.expposte}
+                    {experience.employeur} - de {startDate} {endDate === "Présent" ? "jusqu'à" : "à"} {endDate} -{" "}
+                    {experience.expposte}
                   </p>
                   <div className="flex flex-col">
-                    {experience.projets?.map((project, projectIndex) => {
-                      const projectStartDate = project.pjtperiode.from.toUTCString().split(" ")
-                      const projectDate = `${projectStartDate[1]} ${projectStartDate[2]} ${projectStartDate[3]}`
-                      const projectEndDate =
-                        project.pjtperiode.to instanceof Date
-                          ? project.pjtperiode.to.toUTCString().split(" ").slice(1, 4).join(" ")
-                          : "Présent"
-                      return (
-                        <div key={projectIndex}>
-                          <p className="text-[#046166] w-full text-[12px] text-left font-montserrat-semibold">
-                            {project.client} - de {projectDate} {projectEndDate === "Présent" ? "jusqu'à" : "à"}{" "}
-                            {projectEndDate} - {project.contexte}
-                          </p>
-                          <div className="flex flex-col">
-                            {project.taches?.map((line, lineIndex) => {
-                              return (
-                                <span key={lineIndex} className="w-full text-left font-montserrat-medium text-[11px]">
-                                  - {line}
-                                </span>
-                              )
-                            })}
+                    {Array.isArray(experience.projets) &&
+                      experience.projets?.map((project, projectIndex) => {
+                        const projectStartDate = formatDate(project.pjtperiode.from)
+                        const projectEndDate = formatDate(project.pjtperiode.to)
+                        return (
+                          <div key={projectIndex}>
+                            <p className="text-[#046166] w-full text-[12px] text-left font-montserrat-semibold">
+                              {project.client} - de {projectStartDate} {projectEndDate === "Présent" ? "jusqu'à" : "à"}{" "}
+                              {projectEndDate} - {project.contexte}
+                            </p>
+                            <div className="flex flex-col">
+                              {Array.isArray(project.taches) &&
+                                project.taches?.map((line, lineIndex) => {
+                                  return (
+                                    <span
+                                      key={lineIndex}
+                                      className="w-full text-left font-montserrat-medium text-[11px]"
+                                    >
+                                      - {line}
+                                    </span>
+                                  )
+                                })}
+                            </div>
                           </div>
-                        </div>
-                      )
-                    })}
+                        )
+                      })}
                   </div>
                 </div>
               )
@@ -182,9 +184,9 @@ const CvRightSide = ({ screenDPI, profile, user, cvLanguage }) => {
     </div>
   ) : (
     <div id="previewRightSide" className="bg-[#F2F2F2] flex flex-col w-[70%] h-[185mm] ml-auto px-7 p-3">
-      {profile.competences && profile.competences.length !== 0 && (
+      {Array.isArray(profile.competences) && profile.competences.length !== 0 && (
         <div className="flex flex-col w-full">
-          <h2 className="text-lg text-[#046167] font-montserrat-bold mb-2 text-left">Principales compétences</h2>
+          <h2 className="text-lg text-[#046167] font-montserrat-bold mb-2 text-left">Main Skills</h2>
           <div className="grid grid-cols-2 gap-1 w-full">
             {profile.competences.map((skill, index) => {
               return (
@@ -197,49 +199,46 @@ const CvRightSide = ({ screenDPI, profile, user, cvLanguage }) => {
           </div>
         </div>
       )}
-      {profile.expSignificatives_en && profile.expSignificatives_en?.length !== 0 && (
+      {Array.isArray(profile.expSignificatives_en) && profile.expSignificatives_en?.length !== 0 && (
         <div className="flex mt-3 flex-col w-full text-left">
-          <h2 className="text-lg w-full text-[#046167] font-montserrat-bold">Expériences significatives</h2>
+          <h2 className="text-lg w-full text-[#046167] font-montserrat-bold">Significant Experiences</h2>
           <div className="flex flex-col">
             {profile.expSignificatives_en.map((experience, index) => {
-              const experienceStartDate = experience.expperiode.from.toUTCString().split(" ")
-              const startDate = `${experienceStartDate[1]} ${experienceStartDate[2]} ${experienceStartDate[3]}`
-              const experienceEndDate =
-                experience.expperiode.to instanceof Date
-                  ? experience.expperiode.to.toUTCString().split(" ").slice(1, 4).join(" ")
-                  : "Présent"
+              const startDate = formatDate(experience.expperiode.from)
+              const endDate = formatDate(experience.expperiode.to)
               return (
                 <div key={index}>
                   <p className="font-montserrat-semibold w-full text-left text-sm text-black">
-                    {experience.employeur} - de {startDate} {experienceEndDate === "Présent" ? "jusqu'à" : "à"}{" "}
-                    {experienceEndDate} - {experience.expposte}
+                    {experience.employeur} - from {startDate} {endDate === "Present" ? "to" : "to"} {endDate} -{" "}
+                    {experience.expposte}
                   </p>
                   <div className="flex flex-col">
-                    {experience.projets?.map((project, projectIndex) => {
-                      const projectStartDate = project.pjtperiode.from.toUTCString().split(" ")
-                      const projectDate = `${projectStartDate[1]} ${projectStartDate[2]} ${projectStartDate[3]}`
-                      const projectEndDate =
-                        project.pjtperiode.to instanceof Date
-                          ? project.pjtperiode.to.toUTCString().split(" ").slice(1, 4).join(" ")
-                          : "Présent"
-                      return (
-                        <div key={projectIndex}>
-                          <p className="text-[#046166] w-full text-[12px] text-left font-montserrat-semibold">
-                            {project.client} - de {projectDate} {projectEndDate === "Présent" ? "jusqu'à" : "à"}{" "}
-                            {projectEndDate} - {project.contexte}
-                          </p>
-                          <div className="flex flex-col">
-                            {project.taches?.map((line, lineIndex) => {
-                              return (
-                                <span key={lineIndex} className="w-full text-left font-montserrat-medium text-[11px]">
-                                  - {line}
-                                </span>
-                              )
-                            })}
+                    {Array.isArray(experience.projets) &&
+                      experience.projets?.map((project, projectIndex) => {
+                        const projectStartDate = formatDate(project.pjtperiode.from)
+                        const projectEndDate = formatDate(project.pjtperiode.to)
+                        return (
+                          <div key={projectIndex}>
+                            <p className="text-[#046166] w-full text-[12px] text-left font-montserrat-semibold">
+                              {project.client} - from {projectStartDate} {projectEndDate === "Present" ? "to" : "to"}{" "}
+                              {projectEndDate} - {project.contexte}
+                            </p>
+                            <div className="flex flex-col">
+                              {Array.isArray(project.taches) &&
+                                project.taches?.map((line, lineIndex) => {
+                                  return (
+                                    <span
+                                      key={lineIndex}
+                                      className="w-full text-left font-montserrat-medium text-[11px]"
+                                    >
+                                      - {line}
+                                    </span>
+                                  )
+                                })}
+                            </div>
                           </div>
-                        </div>
-                      )
-                    })}
+                        )
+                      })}
                   </div>
                 </div>
               )
